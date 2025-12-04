@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FireSafety InspectPro - 河南省建设工程消防现场评定报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+       /* Custom scrollbar for better UI in editor */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+      /* Print specific overrides to ensure exact A4 look */
+      @media print {
+        @page {
+          size: A4 portrait; /* Default to portrait */
+          margin: 0;
+        }
+        
+        /* Define a named page for landscape */
+        @page landscape {
+          size: A4 landscape;
+          margin: 0;
+        }
+
+        body {
+          background: white;
+          -webkit-print-color-adjust: exact;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .print-container {
+          box-shadow: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          border: none !important;
+          overflow: visible !important;
+          height: auto !important;
+        }
+        
+        /* Apply the named page to landscape sections */
+        .landscape-section {
+          page: landscape;
+          width: 297mm !important;
+          min-height: 210mm !important;
+        }
+
+        .page-break {
+          page-break-after: always;
+          break-after: page;
+        }
+        
+        .page {
+          margin: 0;
+          page-break-after: always;
+          /* Default Page Padding handled in App.tsx styles */
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "docx": "https://esm.sh/docx@8.5.0",
+    "file-saver": "https://esm.sh/file-saver@2.0.5",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 text-gray-900 font-sans antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
